@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Housing Association Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='chatbot-favicon.ico') }}">
+</head>
+<body>
+  <div class="">
+    <div class="chatbox">
+      <div class="chatbox__support">
+        <div class="chatbox__header">
+          <div class="chatbox__image--header">
+            <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="Chatbot Icon">
+          </div>
+          <div class="chatbox__content--header">
+            <h4>Housing Association Support</h4>
+          </div>
+        </div>
+        <div class="chatbox__messages"></div>
+        <div class="chatbox__footer">
+          <div class="action-buttons">
+            <button onclick="sendQuickMessage('pay rent')">Pay Rent</button>
+            <button onclick="sendQuickMessage('report issue')">Report Issue</button>
+            <button onclick="sendQuickMessage('view reports')">View Reports</button>
+            <button onclick="sendQuickMessage('ask questions')">Ask Questions</button>
+          </div>
+          <input type="text" placeholder="Write a message..." class="chatbox__input">
+          <button class="send__button">Send</button>
+          <input type="file" id="image-upload-input" style="display: none;" onchange="uploadImage(event)">
+        </div>
+      </div>
+      <div class="chatbox__button">
+        <button>
+          <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="Chatbot Icon">
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

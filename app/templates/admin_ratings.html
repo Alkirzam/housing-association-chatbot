@@ -1,0 +1,64 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+<div class="section-header">
+  <h2>User Ratings</h2>
+</div>
+
+{% if error %}
+  <div class="error-message">{{ error }}</div>
+{% endif %}
+
+<div class="ratings-stats">
+  {% if ratings %}
+    {% set positive = ratings|selectattr('rating', 'equalto', 1)|list|length %}
+    {% set negative = ratings|selectattr('rating', 'equalto', 0)|list|length %}
+    {% set total = ratings|length %}
+    <div class="stats-card">
+      <div class="stat">
+        <span class="stat-value">{{ positive }}</span>
+        <span class="stat-label">Positive</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">{{ negative }}</span>
+        <span class="stat-label">Negative</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">{{ ((positive / total) * 100)|round }}%</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<div class="ratings-container">
+  {% if ratings %}
+    <table class="ratings-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Rating</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rating in ratings %}
+          <tr>
+            <td>{{ rating.timestamp }}</td>
+            <td>
+              {% if rating.rating == 1 %}
+                <span class="positive-rating">👍 Positive</span>
+              {% else %}
+                <span class="negative-rating">👎 Negative</span>
+              {% endif %}
+            </td>
+            <td>{{ rating.message }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="no-ratings">No ratings found.</p>
+  {% endif %}
+</div>
+{% endblock %}

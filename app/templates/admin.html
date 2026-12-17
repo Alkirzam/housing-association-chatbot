@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housing Association Admin</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/bi-dashboard.js') }}" defer></script>
+</head>
+<body>
+  <div class="admin-wrapper">
+    <header class="admin-header">
+      <div class="logo">
+        <h1>Housing Association Admin</h1>
+      </div>
+      <div class="user-menu">
+        <span>Welcome, Admin</span>
+        <a href="{{ url_for('main.logout') }}" class="logout-btn">Logout</a>
+      </div>
+    </header>
+
+    <nav class="admin-nav">
+      <ul>
+        <li><a href="#" class="nav-tab active" data-section="reported-issues">Reported Issues</a></li>
+        <li><a href="#" class="nav-tab" data-section="bi-dashboard">BI Dashboard</a></li>
+        <li><a href="#" class="nav-tab" data-section="knowledge-base">Knowledge Base</a></li>
+        <li><a href="#" class="nav-tab" data-section="unanswered-questions">Unanswered Questions</a></li>
+        <li><a href="#" class="nav-tab" data-section="user-ratings">User Ratings</a></li>
+      </ul>
+    </nav>
+
+    <div id="user-ratings" class="section" style="display: none;">
+      <h2>User Ratings</h2>
+      <p class="section-desc">User feedback on chatbot responses.</p>
+      <div id="ratings-dashboard">
+        <iframe src="{{ url_for('admin.view_ratings') }}" style="width: 100%; height: 600px; border: none;"></iframe>
+      </div>
+    </div>
+
+    <main class="admin-content">
+      <div id="reported-issues" class="section">
+        <div class="section-header">
+          <h2>Reported Issues</h2>
+          <div class="section-actions">
+            <div class="issue-filters">
+              <button class="issue-filter active" data-filter="all">All</button>
+              <button class="issue-filter" data-filter="New">New</button>
+              <button class="issue-filter" data-filter="In Progress">In Progress</button>
+              <button class="issue-filter" data-filter="Visit Scheduled">Scheduled</button>
+              <button class="issue-filter" data-filter="Resolved">Resolved</button>
+            </div>
+            <span id="issue-count" class="count-badge">0 issues</span>
+          </div>
+        </div>
+        <div id="issues-list" class="issues-container">
+          <div class="loading">Loading issues...</div>
+        </div>
+      </div>
+
+      <div id="bi-dashboard" class="section" style="display: none;">
+        <h2>Business Intelligence Dashboard</h2>
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Key Metrics</h3>
+            <div id="metrics-container" class="metrics-grid">
+              <div class="metric"><span class="metric-value" id="total-issues">-</span><span class="metric-label">Total Issues</span></div>
+              <div class="metric"><span class="metric-value" id="resolved-issues">-</span><span class="metric-label">Resolved</span></div>
+              <div class="metric"><span class="metric-value" id="avg-resolution-time">-</span><span class="metric-label">Avg. Resolution (days)</span></div>
+              <div class="metric"><span class="metric-value" id="active-users">-</span><span class="metric-label">Active Tenants</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Issues by Category</h3>
+            <div id="category-chart" class="chart-container"></div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Issue Trends (Last 6 Months)</h3>
+            <div id="trend-chart" class="chart-container"></div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Avg. Resolution Time by Category</h3>
+            <div id="resolution-chart" class="chart-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="knowledge-base" class="section" style="display: none;">
+        <h2>Knowledge Base Editor</h2>
+        <p class="section-desc">Edit the knowledge base content that will be used by the chatbot to answer tenant questions.</p>
+        <div id="knowledge-base-editor">
+          <div class="loading">Loading editor...</div>
+        </div>
+      </div>
+
+      <div id="unanswered-questions" class="section" style="display: none;">
+        <div class="section-header">
+          <h2>Unanswered Questions</h2>
+          <div class="section-actions">
+            <button id="refresh-questions" onclick="loadUnansweredQuestions()">Refresh</button>
+          </div>
+        </div>
+        <p class="section-desc">These are questions that the chatbot could not answer. You can add them to the knowledge base.</p>
+        <div id="unanswered-questions-list">
+          <div class="loading">Loading questions...</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="schedule-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Schedule Maintenance Visit</h2>
+      <form id="schedule-form">
+        <div class="form-group">
+          <label for="visit-date">Visit Date:</label>
+          <input type="date" id="visit-date" name="visit-date" required>
+        </div>
+        <div class="form-group">
+          <label for="visit-time">Visit Time:</label>
+          <input type="time" id="visit-time" name="visit-time" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="closeScheduleModal()">Cancel</button>
+          <button type="submit">Schedule Visit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="text/template" id="knowledge-base-template">
+    <form id="kb-form">
+      <div class="form-group">
+        <label for="kb-content">Knowledge Base Content:</label>
+        <textarea id="kb-content" name="content" rows="20" class="kb-textarea">{{ content }}</textarea>
+        <p class="form-help">Enter information in plain text. Separate different topics with blank lines.</p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Changes</button>
+      </div>
+    </form>
+  </script>
+</body>
+</html>

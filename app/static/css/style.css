@@ -1,0 +1,1175 @@
+/* 
+ * 
+ * Contents:
+ * 1. Variables
+ * 2. General Styles
+ * 3. Chatbox Components
+ * 4. Admin Panel
+ * 5. Forms and Inputs
+ * 6. Modals
+ * 7. Statuses and Badges
+ * 8. Dashboard Components
+ * 9. Image Components
+ * 10. Responsive Design
+ */
+
+/* ==================== 1. Variables ==================== */
+:root {
+    --primary: #3366cc;
+    --primaryGradient: linear-gradient(93.12deg, #3366cc 0.52%, #003399 100%);
+    --secondaryGradient: linear-gradient(268.91deg, #3366cc -2.14%, #003399 99.69%);
+    --userMessageColor: #E0ECFF;
+    --primaryBoxShadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+    --secondaryBoxShadow: 0px -10px 15px rgba(0, 0, 0, 0.1);
+    
+    /* Status colors */
+    --statusNew: #e3f2fd;
+    --statusNewText: #1976d2;
+    --statusInProgress: #fff3e0;
+    --statusInProgressText: #f57c00;
+    --statusScheduled: #e8f5e9;
+    --statusScheduledText: #388e3c;
+    --statusResolved: #f5f5f5;
+    --statusResolvedText: #616161;
+    
+    /* Urgency colors */
+    --urgencyHigh: #ffebee;
+    --urgencyHighText: #c62828;
+    --urgencyMedium: #fff3e0;
+    --urgencyMediumText: #f57c00;
+    --urgencyLow: #e8f5e9;
+    --urgencyLowText: #2e7d32;
+}
+
+/* ==================== 2. General Styles ==================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    background: #F1F1F1;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #2954a5;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eaeaea;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2954a5;
+}
+
+/* ==================== 3. Chatbox Components ==================== */
+.chatbox {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.chatbox__support {
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+    width: 350px;
+    height: 500px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    box-shadow: var(--primaryBoxShadow);
+    border-radius: 20px;
+}
+
+.chatbox--active {
+    transform: translateY(-40px);
+    z-index: 1;
+    opacity: 1;
+}
+
+.chatbox__content--header {
+    /* Change text color */
+    color: #f1f6f9;  /* Blue text */
+    
+
+  }
+
+.chatbox__button {
+    text-align: right;
+}
+
+.chatbox__header {
+    background: var(--primaryGradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: var(--primaryBoxShadow);
+}
+
+.chatbox__image--header {
+    margin-right: 10px;
+}
+
+.chatbox__heading--header {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.chatbox__description--header {
+    font-size: 0.9rem;
+    color: white;
+}
+
+.chatbox__messages {
+    padding: 20px;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow-y: auto;
+    flex-grow: 1;
+    gap: 10px;
+}
+
+.messages__item {
+    margin-top: 10px;
+    padding: 12px 16px;
+    max-width: 70%;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-radius: 12px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Bot Messages */
+.messages__item--operator {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-left-radius: 0;
+    border-radius: 12px;
+}
+
+/* User Messages */
+.messages__item--visitor {
+    background: var(--userMessageColor);
+    color: #333;
+    align-self: flex-start;
+    border-bottom-right-radius: 0;
+    border-radius: 12px;
+}
+
+.chatbox__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--secondaryGradient);
+    box-shadow: var(--secondaryBoxShadow);
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.chatbox__footer input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 30px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.chatbox__send--footer {
+    color: white;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.action-buttons button {
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.action-buttons button:hover {
+    background: #2954a5;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #4285f4;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #3367d6;
+}
+
+#upload-image-button {
+    display: none;
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#upload-image-button:hover {
+    background: #2954a5;
+}
+
+/* ==================== 4. Admin Panel ==================== */
+.admin-panel {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.admin-panel h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.admin-nav {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.admin-nav button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.admin-nav button:hover {
+    background: #2954a5;
+}
+
+.admin-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section {
+    display: none;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+#issues-list,
+#questions-list,
+#unanswered-questions-list {
+    margin-top: 20px;
+}
+
+#unanswered-questions-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+/* Add Question Button */
+#add-question {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: var(--primaryGradient);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#add-question:hover {
+    background: #2954a5;
+}
+
+/* ==================== 5. Forms and Inputs ==================== */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input, 
+input[type="text"], 
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+input[type="text"], 
+input[type="password"] {
+    margin-bottom: 15px;
+}
+
+textarea {
+    min-height: 60vh;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.submit-btn, .cancel-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn {
+    background-color: #4285f4;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #3367d6;
+}
+
+.cancel-btn {
+    background-color: #f1f3f4;
+    color: #3c4043;
+}
+
+.cancel-btn:hover {
+    background-color: #e8eaed;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #bb2d3b;
+}
+
+.reschedule-btn {
+    background-color: #ffa726;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.3s;
+}
+
+.reschedule-btn:hover {
+    background-color: #fb8c00;
+}
+
+/* Login Form */
+.login-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    margin: 50px auto;
+}
+
+.login-container h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* ==================== 6. Modals ==================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* ==================== 7. Statuses and Badges ==================== */
+.status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.status.new { 
+    background-color: var(--statusNew); 
+    color: var(--statusNewText); 
+}
+
+.status.in-progress { 
+    background-color: var(--statusInProgress); 
+    color: var(--statusInProgressText); 
+}
+
+.status.visit-scheduled { 
+    background-color: var(--statusScheduled); 
+    color: var(--statusScheduledText); 
+}
+
+.status.resolved { 
+    background-color: var(--statusResolved); 
+    color: var(--statusResolvedText); 
+}
+
+.urgency-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.urgency-badge.high { 
+    background-color: var(--urgencyHigh); 
+    color: var(--urgencyHighText); 
+}
+
+.urgency-badge.medium { 
+    background-color: var(--urgencyMedium); 
+    color: var(--urgencyMediumText); 
+}
+
+.urgency-badge.low { 
+    background-color: var(--urgencyLow); 
+    color: var(--urgencyLowText); 
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    z-index: 1000;
+    color: white;
+}
+
+.toast.success {
+    background: #198754;
+    border-left: 4px solid #22c55e;
+}
+
+.toast.error {
+    background: #dc3545;
+    border-left: 4px solid #ef4444;
+}
+
+/* ==================== 8. Dashboard Components ==================== */
+/* Filter Controls */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* BI Dashboard Styles */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-height: 300px;
+}
+
+.error-message {
+    color: #dc2626;
+    padding: 1rem;
+    background: #fee2e2;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+/* Knowledge Base Editor */
+.editor-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.editor-help {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 2px solid #e2e8f0;
+}
+
+.editor-help pre {
+    white-space: pre-wrap;
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 0.25rem;
+}
+
+.loading {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.question-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Status and History */
+.status-history {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.status-timeline {
+    margin-top: 10px;
+}
+
+.status-entry {
+    padding: 8px;
+    border-left: 2px solid #2196f3;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+/* Schedule Visit Section */
+.schedule-visit-section {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+}
+
+.visit-info {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 10px 0;
+    border-left: 4px solid #2196f3;
+}
+
+/* ==================== 9. Image Components ==================== */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.image-thumbnail img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Upload Components */
+.upload-progress {
+    padding: 10px;
+    margin: 10px;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    margin: 5px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4285f4;
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+.upload__button {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background: #4285f4;
+    cursor: pointer;
+}
+
+.upload__button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.upload__button img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* ==================== UPDATED BI Dashboard Styles ==================== */
+/* Dashboard Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    height: 100%;
+    height: auto;
+    max-height: 300px;
+    overflow: hidden;
+}
+
+
+canvas {
+    max-width: 100%;
+    max-height: 80%;
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Updated metrics grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.metric-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Chart containers with fixed height */
+.chart-container {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+
+#category-chart, 
+#trend-chart, 
+#resolution-chart {
+    width: 100%;
+    height: 100%;
+}
+
+/* Better loading and error states */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    color: #666;
+    text-align: center;
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.error-message {
+    color: var(--urgencyHighText);
+    padding: 15px;
+    text-align: center;
+    background: var(--urgencyHigh);
+    border-radius: 4px;
+    margin: 10px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Dashboard animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-card {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Dashboard error state */
+.dashboard-error {
+    background: var(--urgencyHigh);
+    color: var(--urgencyHighText);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.dashboard-error h3 {
+    margin-bottom: 10px;
+}
+
+.dashboard-error button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* ==================== 10. Responsive Design ==================== */
+@media (max-width: 768px) {
+    .chatbox__support {
+        width: 90%;
+        height: 70%;
+    }
+
+    .admin-panel {
+        padding: 10px;
+    }
+    
+    .editor-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reports styling */
+.reports-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.reports-header {
+    padding: 10px;
+    background-color: #3366cc;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.reports-table {
+    margin: 0;
+    padding: 0;
+}
+
+.report-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: white;
+}
+
+.report-item:last-child {
+    border-bottom: none;
+}
+
+.report-description {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.report-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    align-self: flex-start;
+}
+
+.visit-details {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: normal;
+    color: #555;
+}
+
+/* Status colors */
+.status-new {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-in-progress {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.status-visit-scheduled {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+.status-resolved {
+    background-color: #f5f5f5;
+    color: #616161;
+}
+
+/* Make sure visitor messages with reports are properly sized */
+.messages__item--visitor .reports-container {
+    max-width: 100%;
+}
+
+
+
+
+/* Rating admin styles */
+.ratings-stats {
+    display: flex;
+    margin: 20px 0;
+}
+
+.stats-card {
+    display: flex;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.stat {
+    flex: 1;
+    text-align: center;
+    padding: 0 15px;
+    border-right: 1px solid #eee;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.ratings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ratings-table th, 
+.ratings-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.ratings-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+}
+
+.positive-rating {
+    color: #388e3c;
+    font-weight: bold;
+}
+
+.negative-rating {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.no-ratings {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Rating System Styles */
+.rating-container {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 12px;
+  }
+  
+  .rating-text {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+  }
+  
+  .rating-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .rating-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  
+  .rating-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: scale(1.1);
+  }
+  
+  .thumbs-up:hover {
+    background-color: rgba(46, 125, 50, 0.1);
+  }
+  
+  .thumbs-down:hover {
+    background-color: rgba(198, 40, 40, 0.1);
+  }
+  
+  .rating-thanks {
+    color: #2e7d32;
+    font-style: italic;
+    padding: 6px 0;
+  }
